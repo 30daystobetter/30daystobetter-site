@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 Days to Better — Better, one day at a time.</title>
+  <meta name="description" content="30 Days to Better gives you the simple, proven frameworks to finally move forward — in your health, your work, and your life. One day at a time." />
+  <link rel="canonical" href="https://30daystobetter.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="30 Days to Better — Better, one day at a time." />
+  <meta property="og:description" content="Simple, proven frameworks to finally move forward — in your health, your work, and your life." />
+  <meta property="og:url" content="https://30daystobetter.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://30daystobetter.com/assets/images/og-image.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --color-primary: #1B4F72;
+      --color-secondary: #2E86C1;
+      --color-accent: #85C1E9;
+      --color-sand: #F0E6D3;
+      --color-sand-dark: #D4B896;
+      --color-white: #FAFAF8;
+      --color-text-dark: #1A1A2E;
+      --color-text-mid: #4A5568;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Lato', sans-serif;
+      --font-accent: 'Montserrat', sans-serif;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(27, 79, 114, 0.10);
+      --shadow-lg: 0 8px 48px rgba(27, 79, 114, 0.15);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --max-width: 1200px;
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text-dark);
+      background: var(--color-white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Animation System ── */
+    .animate {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-delay-1 { transition-delay: 0.1s; }
+    .animate-delay-2 { transition-delay: 0.2s; }
+    .animate-delay-3 { transition-delay: 0.3s; }
+    .animate-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-primary);
+    }
+    .btn-primary:hover {
+      background: var(--color-white);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-white);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--color-white);
+      transform: translateY(-2px);
+    }
+    .btn-ocean {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .btn-ocean:hover {
+      background: var(--color-secondary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .btn-sand {
+      background: var(--color-sand-dark);
+      color: var(--color-primary);
+    }
+    .btn-sand:hover {
+      background: var(--color-primary);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    /* ────────────────────────────────────────
+       1. NAVIGATION
+    ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(27, 79, 114, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+    }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-family: var(--font-accent);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--color-accent);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: var(--font-accent);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.03em;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--color-accent); }
+    .nav-links .btn { padding: 10px 22px; font-size: 0.85rem; }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--color-primary);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0 24px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-accent);
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: var(--transition);
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--color-accent); }
+
+    /* ────────────────────────────────────────
+       2. HERO SECTION
+    ──────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--color-primary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    /* Subtle ocean texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(46, 134, 193, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(133, 193, 233, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(27, 79, 114, 0.3) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    /* Horizon glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(27, 79, 114, 0.6), transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-label {
+      font-family: var(--font-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.2;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease 0.4s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(250, 250, 248, 0.82);
+      max-width: 580px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease 0.6s forwards;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease 0.8s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Wave SVG divider */
+    .wave-divider {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      line-height: 0;
+    }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ────────────────────────────────────────
+       3. PROBLEM SECTION (Empathy Bridge)
+    ──────────────────────────────────────── */
+    .problem {
+      background: var(--color-sand);
+      padding: 100px 0 90px;
+    }
+    .problem-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .section-label {
+      font-family: var(--font-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      margin-bottom: 16px;
+    }
+    .problem h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.3;
+      margin-bottom: 48px;
+    }
+    .problem-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+    .problem-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .problem-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .problem-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .problem-card p {
+      font-size: 0.95rem;
+      color: var(--color-text-mid);
+      line-height: 1.65;
+    }
+    .problem-resolution {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-style: italic;
+      color: var(--color-primary);
+      line-height: 1.6;
+      border-left: 3px solid var(--color-accent);
+      padding-left: 24px;
+      text-align: left;
+    }
+
+    /* ────────────────────────────────────────
+       4. HOW IT WORKS
+    ──────────────────────────────────────── */
+    .how {
+      background: var(--color-white);
+      padding: 100px 0;
+    }
+    .how-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+    .how-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .how-header p {
+      color: var(--color-text-mid);
+      font-size: 1.05rem;
+    }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    /* Connecting line */
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: calc(12.5% + 24px);
+      right: calc(12.5% + 24px);
+      height: 2px;
+      background: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+      z-index: 0;
+    }
+    .how-step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .how-step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .how-step-num::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent);
+      opacity: 0.5;
+    }
+    .how-step h3 {
+      font-family: var(--font-accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .how-step p {
+      font-size: 0.9rem;
+      color: var(--color-text-mid);
+      line-height: 1.6;
+    }
+
+    /* ────────────────────────────────────────
+       5. PROGRAMS / VERTICALS
+    ──────────────────────────────────────── */
+    .programs {
+      background: var(--color-sand);
+      padding: 100px 0;
+    }
+    .programs-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 60px;
+    }
+    .programs-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .programs-header p {
+      color: var(--color-text-mid);
+      font-size: 1.05rem;
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .program-card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .program-card-header {
+      background: var(--color-primary);
+      padding: 28px 28px 24px;
+    }
+    .program-card-header .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .program-card-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .program-card-header .card-tag {
+      font-family: var(--font-accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+    .program-card-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .program-card-body p {
+      font-size: 0.95rem;
+      color: var(--color-text-mid);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .program-card.coming-soon {
+      opacity: 0.75;
+    }
+    .program-card.coming-soon .program-card-header {
+      background: var(--color-text-mid);
+    }
+    .coming-soon-badge {
+      display: inline-block;
+      font-family: var(--font-accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--color-sand);
+      color: var(--color-text-mid);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    /* ────────────────────────────────────────
+       6. TESTIMONIALS
+    ──────────────────────────────────────── */
+    .testimonials {
+      background: var(--color-primary);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(133, 193, 233, 0.06);
+      pointer-events: none;
+    }
+    .testimonials::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(133, 193, 233, 0.06);
+      pointer-events: none;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header .section-label { color: var(--color-accent); }
+    .testimonials-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1.3;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(133, 193, 233, 0.2);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(133, 193, 233, 0.4);
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--color-accent);
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+    .testimonial-card p {
+      font-size: 1rem;
+      color: rgba(250, 250, 248, 0.88);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.3;
+    }
+    .testimonial-name {
+      font-family: var(--font-accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-white);
+    }
+    .testimonial-title {
+      font-size: 0.8rem;
+      color: rgba(250, 250, 248, 0.55);
+    }
+
+    /* ────────────────────────────────────────
+       7. ABOUT / FOUNDER
+    ──────────────────────────────────────── */
+    .about {
+      background: var(--color-white);
+      padding: 100px 0;
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+    }
+    .about-image-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 50%, var(--color-primary) 100%);
+      position: relative;
+    }
+    .about-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-image-frame .placeholder-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px;
+    }
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -20px;
+      bottom: -20px;
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius);
+      opacity: 0.4;
+      z-index: -1;
+    }
+    .about-content .section-label { margin-bottom: 16px; }
+    .about-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+    .about-content p {
+      color: var(--color-text-mid);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-content p:last-of-type { margin-bottom: 36px; }
+    .about-stats {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+    .about-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    .about-stat span {
+      font-size: 0.85rem;
+      color: var(--color-text-mid);
+      font-family: var(--font-accent);
+    }
+
+    /* ────────────────────────────────────────
+       8. EMAIL SIGNUP CTA
+    ──────────────────────────────────────── */
+    .cta-section {
+      background: var(--color-sand);
+      padding: 100px 0;
+    }
+    .cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-inner .section-label { margin-bottom: 16px; }
+    .cta-inner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .cta-inner p {
+      color: var(--color-text-mid);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .email-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto 16px;
+    }
+    .email-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 2px solid var(--color-sand-dark);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text-dark);
+      background: var(--color-white);
+      outline: none;
+      transition: var(--transition);
+    }
+    .email-form input:focus { border-color: var(--color-secondary); }
+    .email-form input::placeholder { color: #9CA3AF; }
+    .cta-subtext {
+      font-size: 0.82rem;
+      color: var(--color-text-mid);
+      opacity: 0.7;
+    }
+
+    /* ────────────────────────────────────────
+       9. FOOTER
+    ──────────────────────────────────────── */
+    footer {
+      background: var(--color-text-dark);
+      padding: 64px 0 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .nav-logo-text {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: rgba(250, 250, 248, 0.55);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: rgba(250, 250, 248, 0.6);
+      transition: var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--color-secondary);
+      color: var(--color-white);
+    }
+    .footer-col h4 {
+      font-family: var(--font-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li + li { margin-top: 12px; }
+    .footer-col ul a {
+      font-size: 0.9rem;
+      color: rgba(250, 250, 248, 0.6);
+      transition: var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--color-white); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(250, 250, 248, 0.35);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 0.82rem;
+      color: rgba(250, 250, 248, 0.35);
+      transition: var(--transition);
+    }
+    .footer-legal a:hover { color: rgba(250, 250, 248, 0.7); }
+
+    /* ────────────────────────────────────────
+       RESPONSIVE — TABLET
+    ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .how-steps { grid-template-columns: repeat(2, 1fr); }
+      .how-steps::before { display: none; }
+      .about-inner { gap: 48px; }
+    }
+
+    /* ────────────────────────────────────────
+       RESPONSIVE — MOBILE
+    ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero h1 { font-size: 2.1rem; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; text-align: center; }
+
+      .problem-cards { grid-template-columns: 1fr; }
+      .how-steps { grid-template-columns: 1fr; }
+
+      .programs-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-image::before { display: none; }
+
+      .email-form { flex-direction: column; }
+      .email-form .btn { width: 100%; text-align: center; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-legal { justify-content: center; }
+
+      .about-stats { gap: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.85rem; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── 1. NAVIGATION ── -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo">
+          <!-- Replace src with ./assets/logo.png when available -->
+          <div class="nav-logo-text">
+            30 Days to Better
+            <span>Better, one day at a time.</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#programs">Our Programs</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#get-started" class="btn btn-primary">Get Started</a></li>
+        </ul>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div class="nav-mobile" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#programs">Our Programs</a>
+        <a href="#about">About</a>
+        <a href="#get-started">Get Started →</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ── 2. HERO SECTION ── -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-label">30 Days to Better</div>
+        <h1>You don't need more motivation.<br><em>You need a better system.</em></h1>
+        <p>30 Days to Better gives you the simple, proven frameworks to finally move forward — in your health, your work, and your life. One day at a time.</p>
+        <div class="hero-ctas">
+          <a href="#get-started" class="btn btn-primary">Start Your 30 Days</a>
+          <a href="#how-it-works" class="btn btn-secondary">Learn How It Works</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="wave-divider">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#F0E6D3"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ── 3. PROBLEM SECTION ── -->
+  <section class="problem">
+    <div class="container">
+      <div class="problem-inner">
+        <div class="section-label animate">You're not the problem.</div>
+        <h2 class="animate animate-delay-1">You've done everything right.<br>So why does nothing stick?</h2>
+
+        <div class="problem-cards">
+          <div class="problem-card animate animate-delay-1">
+            <div class="icon">📚</div>
+            <h3>You've tried the tools.</h3>
+            <p>Apps, journals, productivity systems, morning routines. Each one worked for a week — then life got in the way and you lost momentum again.</p>
+          </div>
+          <div class="problem-card animate animate-delay-2">
+            <div class="icon">🔄</div>
+            <h3>You keep restarting.</h3>
+            <p>Every Monday is a new beginning. Every new month is "this time for real." The cycle of starting over is exhausting — and quietly eroding your confidence.</p>
+          </div>
+          <div class="problem-card animate animate-delay-3">
+            <div class="icon">😮‍💨</div>
+            <h3>You're tired of figuring it out alone.</h3>
+            <p>Not in crisis. Just stuck. You know things could be better — you just can't seem to get there on your own, no matter how hard you try.</p>
+          </div>
+        </div>
+
+        <blockquote class="problem-resolution animate animate-delay-2">
+          "You've read the books. Bought the programs. Hired the coaches. Something always breaks down — not because you're the problem, but because the approach was missing one thing: a system built around <em>you</em>."
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 4. HOW IT WORKS ── -->
+  <section class="how" id="how-it-works">
+    <div class="container">
+      <div class="how-header">
+        <div class="section-label animate">The 30-Day Philosophy</div>
+        <h2 class="animate animate-delay-1">Simple. Systematic. Sustainable.</h2>
+        <p class="animate animate-delay-2">We don't do dramatic overhauls. We build momentum — one clear, doable win at a time.</p>
+      </div>
+
+      <div class="how-steps">
+        <div class="how-step animate animate-delay-1">
+          <div class="how-step-num">1</div>
+          <h3>One System</h3>
+          <p>You get a single, clear framework designed around your specific situation — no information overload, no guesswork.</p>
+        </div>
+        <div class="how-step animate animate-delay-2">
+          <div class="how-step-num">2</div>
+          <h3>One Day</h3>
+          <p>Focus only on today's step. Not the whole journey — just the next right move. Clarity over complexity, every time.</p>
+        </div>
+        <div class="how-step animate animate-delay-3">
+          <div class="how-step-num">3</div>
+          <h3>One Win</h3>
+          <p>Every day ends with a real, measurable win. Small? Yes. Meaningful? Absolutely. Wins build self-trust over time.</p>
+        </div>
+        <div class="how-step animate animate-delay-4">
+          <div class="how-step-num">30</div>
+          <h3>Real Momentum</h3>
+          <p>By day 30, you're not just further ahead — you feel fundamentally different. The system becomes part of who you are.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 5. PROGRAMS ── -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="programs-header">
+        <div class="section-label animate">Our Programs</div>
+        <h2 class="animate animate-delay-1">Where do you want to start?</h2>
+        <p class="animate animate-delay-2">Each program applies the 30-day framework to a specific area of your life or business.</p>
+      </div>
+
+      <div class="programs-grid">
+        <!-- Card 1: Consulting -->
+        <div class="program-card animate animate-delay-1">
+          <div class="program-card-header">
+            <div class="card-icon">📈</div>
+            <div class="card-tag">For Businesses</div>
+            <h3>Marketing &amp; Demand Generation</h3>
+          </div>
+          <div class="program-card-body">
+            <p>20+ years of B2B demand gen expertise — applied to your pipeline. Clear strategy, no fluff. We build systems that generate qualified leads and revenue, not just impressions.</p>
+            <a href="/consulting/" class="btn btn-ocean">Learn More →</a>
+          </div>
+        </div>
+
+        <!-- Card 2: Mental Health -->
+        <div class="program-card animate animate-delay-2">
+          <div class="program-card-header">
+            <div class="card-icon">🌊</div>
+            <div class="card-tag">For You</div>
+            <h3>Mental Health Reset</h3>
+          </div>
+          <div class="program-card-body">
+            <p>A 30-day guided framework to quiet the noise in your head, rebuild your routines, and start feeling like yourself again. Faith-informed. Evidence-backed. Genuinely human.</p>
+            <a href="/mental-health/" class="btn btn-ocean">Get the Guide →</a>
+          </div>
+        </div>
+
+        <!-- Card 3: Coming Soon -->
+        <div class="program-card coming-soon animate animate-delay-3">
+          <div class="program-card-header">
+            <div class="card-icon">🔭</div>
+            <div class="card-tag">Coming Soon</div>
+            <h3>The Next Vertical</h3>
+          </div>
+          <div class="program-card-body">
+            <p>We're building something new. Each 30-day program we launch is built from real need — real people stuck in a specific area of life or work. Stay tuned.</p>
+            <span class="coming-soon-badge">Notify Me</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 6. TESTIMONIALS ── -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="section-label animate">What People Are Saying</div>
+        <h2 class="animate animate-delay-1">Real people. Real forward movement.</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate animate-delay-1">
+          <div class="testimonial-quote">"</div>
+          <p>I'd tried every productivity system out there. 30 Days to Better was the first one that felt like it was actually built for how I think — not how a productivity guru thinks I should think.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">[Testimonial Name]</div>
+              <div class="testimonial-title">Role / Context</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card animate animate-delay-2">
+          <div class="testimonial-quote">"</div>
+          <p>After years of starting over every Monday, I finally finished something. The 30-day structure gave me just enough accountability without the pressure that always made me quit.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">[Testimonial Name]</div>
+              <div class="testimonial-title">Role / Context</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card animate animate-delay-3">
+          <div class="testimonial-quote">"</div>
+          <p>The demand gen consulting was the clearest, most honest marketing conversation I've had in 20 years of running a business. No jargon. No fluff. Just what actually works.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">[Testimonial Name]</div>
+              <div class="testimonial-title">Business Owner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 7. ABOUT / FOUNDER ── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-image animate">
+          <div class="about-image-frame">
+            <!-- Replace with: <img src="./assets/images/founder.jpg" alt="[Founder Name]" /> -->
+            <div class="placeholder-photo">
+              Add your photo here<br><br>
+              <small>./assets/images/founder.jpg</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="section-label animate">About</div>
+          <h2 class="animate animate-delay-1">Built by someone who got tired of watching smart people stay stuck.</h2>
+
+          <div class="about-stats animate animate-delay-1">
+            <div class="about-stat">
+              <strong>20+</strong>
+              <span>Years in Marketing</span>
+            </div>
+            <div class="about-stat">
+              <strong>30</strong>
+              <span>Days to Change</span>
+            </div>
+            <div class="about-stat">
+              <strong>1</strong>
+              <span>Clear System</span>
+            </div>
+          </div>
+
+          <p class="animate animate-delay-2">I've spent more than two decades helping businesses build demand gen systems that actually work. But along the way, I kept noticing the same thing: the people running those businesses — smart, capable, hard-working people — were quietly exhausted and stuck in their own lives.</p>
+          <p class="animate animate-delay-3">30 Days to Better came out of a simple belief: that the same systematic thinking that works in business can work in the rest of your life too. Not theory. Not motivation. A real system — built around 30 clear days.</p>
+          <p class="animate animate-delay-3">Faith-driven, human-first, and genuinely invested in seeing you win. That's the foundation of everything we build here.</p>
+
+          <a href="#get-started" class="btn btn-ocean animate animate-delay-4">Start Your Journey →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 8. EMAIL SIGNUP CTA ── -->
+  <section class="cta-section" id="get-started">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label animate">Take the First Step</div>
+        <h2 class="animate animate-delay-1">Ready to stop restarting<br>and start moving?</h2>
+        <p class="animate animate-delay-2">Get the 30 Days to Better weekly letter. No noise, no hustle culture — just one clear thing to help you move forward this week.</p>
+
+        <!-- Replace this with your Mailchimp or ConvertKit embed code -->
+        <form class="email-form animate animate-delay-3" onsubmit="handleEmailSubmit(event)">
+          <input type="email" placeholder="Your email address" required aria-label="Email address" />
+          <button type="submit" class="btn btn-ocean">I'm In →</button>
+        </form>
+        <p class="cta-subtext animate animate-delay-4">No spam. No pressure. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 9. FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo-text">
+            30 Days to Better
+            <span>Better, one day at a time.</span>
+          </span>
+          <p class="footer-tagline">"Clear your head. Take the next step.<br>Keep moving forward."</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Twitter/X">𝕏</a>
+            <a href="#" aria-label="Instagram">◻</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#programs">Our Programs</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#get-started">Get Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="/consulting/">Marketing Consulting</a></li>
+            <li><a href="/mental-health/">Mental Health Reset</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="mailto:hello@30daystobetter.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 30 Days to Better. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // ── Sticky Nav ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Mobile Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    // Close on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // ── Scroll Animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+    // ── Email Form Placeholder ──
+    function handleEmailSubmit(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'You\'re in! ✓';
+      btn.style.background = '#27AE60';
+      input.disabled = true;
+      btn.disabled = true;
+      // TODO: Replace with real Mailchimp/ConvertKit submission
+    }
+  </script>
+
+</body>
+</html>
